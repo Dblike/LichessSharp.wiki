@@ -399,45 +399,46 @@ new SeekOptions
 ## API Documentation Links
 
 ### Core APIs
-- [Account](api/Account.md) - Profile and preferences
-- [Users](api/Users.md) - User data and leaderboards
-- [Games](api/Games.md) - Game export and streaming
-- [OAuth](api/OAuth.md) - Authentication
+- [[Account]] - Profile and preferences
+- [[Users]] - User data and leaderboards
+- [[Games]] - Game export and streaming
+- [[OAuth]] - Authentication
 
 ### Playing APIs
-- [Bot](api/Bot.md) - Bot play
-- [Board](api/Board.md) - Board play
-- [Challenges](api/Challenges.md) - Challenges and AI
+- [[Bot]] - Bot play
+- [[Board]] - Board play
+- [[Challenges]] - Challenges and AI
 
 ### Competition APIs
-- [Arena Tournaments](api/ArenaTournaments.md)
-- [Swiss Tournaments](api/SwissTournaments.md)
-- [Simuls](api/Simuls.md)
-- [Broadcasts](api/Broadcasts.md)
+- [[Arena Tournaments|ArenaTournaments]]
+- [[Swiss Tournaments|SwissTournaments]]
+- [[Simuls]]
+- [[Broadcasts]]
 
 ### Content APIs
-- [Puzzles](api/Puzzles.md)
-- [Studies](api/Studies.md)
-- [TV](api/Tv.md)
+- [[Puzzles]]
+- [[Studies]]
+- [[TV|Tv]]
 
 ### Lookup APIs
-- [Analysis](api/Analysis.md) - Cloud evaluations
-- [Opening Explorer](api/OpeningExplorer.md)
-- [Tablebase](api/Tablebase.md)
+- [[Analysis]] - Cloud evaluations
+- [[Opening Explorer|OpeningExplorer]]
+- [[Tablebase]]
 
 ### Social APIs
-- [Teams](api/Teams.md)
-- [Relations](api/Relations.md)
-- [Messaging](api/Messaging.md)
+- [[Teams]]
+- [[Relations]]
+- [[Messaging]]
 
 ### Other APIs
-- [FIDE](api/Fide.md) - FIDE player data
-- [Bulk Pairings](api/BulkPairings.md)
-- [External Engine](api/ExternalEngine.md)
+- [[FIDE|Fide]] - FIDE player data
+- [[Bulk Pairings|BulkPairings]]
+- [[External Engine|ExternalEngine]]
 
 ### Guides
-- [Streaming Events](guides/Streaming-Events.md)
+- [[Streaming Events|Streaming-Events]]
+- [[Error Handling|Error-Handling]]
 
 ### External Links
 - [Lichess API Reference](https://lichess.org/api)
-- [GitHub Repository](https://github.com/your-repo/LichessSharp)
+- [GitHub Repository](https://github.com/Dblike/lichess-net)
