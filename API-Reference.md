@@ -9,6 +9,20 @@ This document tracks the implementation status of each Lichess API endpoint.
 | **Implemented** | 23 APIs (176 endpoints) | Account, Users, Relations, Games, TV, Puzzles, Analysis, Opening Explorer, Tablebase, Challenges, Board, Bot, Teams, Arena Tournaments, Swiss Tournaments, Simuls, Studies, Broadcasts, Bulk Pairings, Messaging, FIDE, OAuth, External Engine |
 | **Planned** | 0 APIs | - |
 
+## Detailed Documentation
+
+Each API has comprehensive documentation with code examples:
+
+| Category | APIs |
+|----------|------|
+| **Core** | [[Account|api/Account]] - [[Users|api/Users]] - [[Games|api/Games]] - [[OAuth|api/OAuth]] |
+| **Playing** | [[Bot|api/Bot]] - [[Board|api/Board]] - [[Challenges|api/Challenges]] |
+| **Competition** | [[Arena|api/ArenaTournaments]] - [[Swiss|api/SwissTournaments]] - [[Simuls|api/Simuls]] - [[Broadcasts|api/Broadcasts]] |
+| **Content** | [[Puzzles|api/Puzzles]] - [[Studies|api/Studies]] - [[TV|api/Tv]] |
+| **Lookup** | [[Analysis|api/Analysis]] - [[Opening Explorer|api/OpeningExplorer]] - [[Tablebase|api/Tablebase]] |
+| **Social** | [[Teams|api/Teams]] - [[Relations|api/Relations]] - [[Messaging|api/Messaging]] |
+| **Other** | [[FIDE|api/Fide]] - [[Bulk Pairings|api/BulkPairings]] - [[External Engine|api/ExternalEngine]] |
+
 ## Legend
 
 - Implemented - Endpoint is fully implemented and tested
@@ -18,6 +32,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 ---
 
 ## Account API
+> **Detailed docs:** [[api/Account]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -28,6 +43,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Set kid mode status | Implemented | `Account.SetKidModeAsync()` |
 
 ## Users API
+> **Detailed docs:** [[api/Users]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -48,6 +64,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Get timeline | Implemented | `Users.GetTimelineAsync()` |
 
 ## Relations API
+> **Detailed docs:** [[api/Relations]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -58,6 +75,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Stream following | Implemented | `Relations.StreamFollowingAsync()` |
 
 ## Games API
+> **Detailed docs:** [[api/Games]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -76,6 +94,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Add IDs to stream | Implemented | `Games.AddGameIdsToStreamAsync()` |
 
 ## TV API
+> **Detailed docs:** [[api/Tv]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -85,6 +104,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Stream channel games | Implemented | `Tv.StreamChannelGamesAsync()` |
 
 ## Puzzles API
+> **Detailed docs:** [[api/Puzzles]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -101,6 +121,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Get puzzle race results | Implemented | `Puzzles.GetRaceAsync()` |
 
 ## Teams API
+> **Detailed docs:** [[api/Teams]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -118,6 +139,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Message all members | Implemented | `Teams.MessageAllMembersAsync()` |
 
 ## Board API
+> **Detailed docs:** [[api/Board]] | **Guide:** [[Streaming Events|guides/Streaming-Events]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -136,6 +158,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Create a seek | Implemented | `Board.SeekAsync()` |
 
 ## Bot API
+> **Detailed docs:** [[api/Bot]] | **Guide:** [[Streaming Events|guides/Streaming-Events]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -153,6 +176,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Get online bots | Implemented | `Bot.GetOnlineBotsAsync()` |
 
 ## Challenges API
+> **Detailed docs:** [[api/Challenges]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -168,12 +192,14 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Add time to opponent's clock | Implemented | `Challenges.AddTimeAsync()` |
 
 ## Analysis API
+> **Detailed docs:** [[api/Analysis]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
 | Get cloud evaluation | Implemented | `Analysis.GetCloudEvaluationAsync()` |
 
 ## Opening Explorer API
+> **Detailed docs:** [[api/OpeningExplorer]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -183,6 +209,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Get master game PGN | Implemented | `OpeningExplorer.GetMasterGamePgnAsync()` |
 
 ## Tablebase API
+> **Detailed docs:** [[api/Tablebase]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -191,6 +218,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Antichess tablebase | Implemented | `Tablebase.LookupAntichessAsync()` |
 
 ## FIDE API
+> **Detailed docs:** [[api/Fide]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -198,6 +226,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Search FIDE players | Implemented | `Fide.SearchPlayersAsync()` |
 
 ## OAuth API
+> **Detailed docs:** [[api/OAuth]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -206,6 +235,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Test multiple tokens | Implemented | `OAuth.TestTokensAsync()` |
 
 ## External Engine API (Alpha)
+> **Detailed docs:** [[api/ExternalEngine]]
 
 > **WARNING:** This API is in alpha and subject to change.
 
@@ -221,6 +251,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Submit analysis work | Implemented | `ExternalEngine.SubmitWorkAsync()` |
 
 ## Bulk Pairings API
+> **Detailed docs:** [[api/BulkPairings]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -233,6 +264,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Stream games (NDJSON) | Implemented | `BulkPairings.StreamGamesAsync()` |
 
 ## Arena Tournaments API
+> **Detailed docs:** [[api/ArenaTournaments]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -252,6 +284,7 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Stream team tournaments | Implemented | `ArenaTournaments.StreamTeamTournamentsAsync()` |
 
 ## Swiss Tournaments API
+> **Detailed docs:** [[api/SwissTournaments]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -268,12 +301,14 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Stream team tournaments | Implemented | `SwissTournaments.StreamTeamTournamentsAsync()` |
 
 ## Simuls API
+> **Detailed docs:** [[api/Simuls]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
 | Get current simuls | Implemented | `Simuls.GetCurrentAsync()` |
 
 ## Studies API
+> **Detailed docs:** [[api/Studies]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
@@ -286,12 +321,14 @@ This document tracks the implementation status of each Lichess API endpoint.
 | Delete study chapter | Implemented | `Studies.DeleteChapterAsync()` |
 
 ## Messaging API
+> **Detailed docs:** [[api/Messaging]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
 | Send private message | Implemented | `Messaging.SendAsync()` |
 
 ## Broadcasts API
+> **Detailed docs:** [[api/Broadcasts]]
 
 | Endpoint | Status | Method |
 |----------|--------|--------|
