@@ -7,7 +7,6 @@
 
 ## Guides
 
-- [[API Reference]]
 - [[Streaming Events|Streaming-Events]]
 - [[Error Handling|Error-Handling]]
 
