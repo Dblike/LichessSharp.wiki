@@ -38,35 +38,32 @@ var puzzle = await client.Puzzles.GetDailyAsync();
 
 ## Documentation
 
-### Getting Started
-- [[Getting Started]] - Installation, configuration, and basic usage
-- [[Authentication]] - OAuth tokens, scopes, and security best practices
-- [[Quick Reference|Quick-Reference]] - One-page cheat sheet with common patterns
+Use the sidebar to navigate documentation by section:
 
-### Guides
-- [[Streaming Events|guides/Streaming-Events]] - IAsyncEnumerable patterns and polymorphic event handling
-- [[Error Handling|guides/Error-Handling]] - Exception types, retries, and best practices
+**Overview** - Start here for installation, setup, and quick reference
 
-### API Reference
-- [[API Reference]] - Complete endpoint listing
-- [[Account API|api/Account]] | [[Users API|api/Users]] | [[Games API|api/Games]] | [[OAuth API|api/OAuth]]
-- [[Bot API|api/Bot]] | [[Board API|api/Board]] | [[Challenges API|api/Challenges]]
-- [[Puzzles API|api/Puzzles]] | [[Studies API|api/Studies]] | [[TV API|api/Tv]]
-- [[Teams API|api/Teams]] | [[Relations API|api/Relations]] | [[Messaging API|api/Messaging]]
-- [[Arena Tournaments|api/ArenaTournaments]] | [[Swiss Tournaments|api/SwissTournaments]] | [[Simuls API|api/Simuls]] | [[Broadcasts API|api/Broadcasts]]
-- [[Analysis API|api/Analysis]] | [[Opening Explorer|api/OpeningExplorer]] | [[Tablebase API|api/Tablebase]]
-- [[FIDE API|api/Fide]] | [[Bulk Pairings|api/BulkPairings]] | [[External Engine|api/ExternalEngine]]
+**Guides** - In-depth guides for streaming, error handling, and patterns
+
+**API Reference** - Detailed documentation for each API area, organized by category:
+- User & Account (Account, Users, Relations, Teams, Messaging)
+- Games (Games, TV, Board, Bot, Challenges)
+- Competitions (Arena/Swiss Tournaments, Simuls, Broadcasts)
+- Analysis & Learning (Puzzles, Studies, Analysis, Opening Explorer, Tablebase)
+- Other (OAuth, FIDE, Bulk Pairings, External Engine)
 
 ## Samples
 
-The [samples project](https://github.com/Dblike/lichess-net/tree/main/samples/LichessSharp.Samples) contains interactive examples demonstrating:
+The repository includes several sample applications:
 
-- Client setup and configuration
-- User profiles and leaderboards
-- Game export and streaming
-- Live TV, puzzles, and tournaments
-- Board API and bot development
-- Error handling best practices
+| Sample | Description |
+|--------|-------------|
+| [LichessSharp.Samples](https://github.com/Dblike/lichess-net/tree/main/samples/LichessSharp.Samples) | Interactive demos covering all API areas |
+| [LichessSharp.SimpleBot](https://github.com/Dblike/lichess-net/tree/main/samples/LichessSharp.SimpleBot) | Complete bot implementation |
+| [LichessSharp.PuzzleSolver](https://github.com/Dblike/lichess-net/tree/main/samples/LichessSharp.PuzzleSolver) | Puzzle dashboard and solver CLI |
+| [LichessSharp.GameArchiver](https://github.com/Dblike/lichess-net/tree/main/samples/LichessSharp.GameArchiver) | Export games to PGN files |
+| [LichessSharp.TvViewer](https://github.com/Dblike/lichess-net/tree/main/samples/LichessSharp.TvViewer) | Live TV streaming viewer |
+| [LichessSharp.UserStats](https://github.com/Dblike/lichess-net/tree/main/samples/LichessSharp.UserStats) | Player statistics tool |
+| [LichessSharp.PositionAnalyzer](https://github.com/Dblike/lichess-net/tree/main/samples/LichessSharp.PositionAnalyzer) | Position analysis with cloud eval, opening explorer, tablebase |
 
 ## Links
 
