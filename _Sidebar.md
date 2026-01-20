@@ -8,43 +8,43 @@
 ## Guides
 
 - [[API Reference]]
-- [[Streaming Events|guides/Streaming-Events]]
-- [[Error Handling|guides/Error-Handling]]
+- [[Streaming Events|Streaming-Events]]
+- [[Error Handling|Error-Handling]]
 
 ## API - User & Account
 
-- [[Account|api/Account]]
-- [[Users|api/Users]]
-- [[Relations|api/Relations]]
-- [[Teams|api/Teams]]
-- [[Messaging|api/Messaging]]
+- [[Account]]
+- [[Users]]
+- [[Relations]]
+- [[Teams]]
+- [[Messaging]]
 
 ## API - Games
 
-- [[Games|api/Games]]
-- [[TV|api/Tv]]
-- [[Board|api/Board]]
-- [[Bot|api/Bot]]
-- [[Challenges|api/Challenges]]
+- [[Games]]
+- [[TV|Tv]]
+- [[Board]]
+- [[Bot]]
+- [[Challenges]]
 
 ## API - Competitions
 
-- [[Arena Tournaments|api/ArenaTournaments]]
-- [[Swiss Tournaments|api/SwissTournaments]]
-- [[Simuls|api/Simuls]]
-- [[Broadcasts|api/Broadcasts]]
+- [[Arena Tournaments|ArenaTournaments]]
+- [[Swiss Tournaments|SwissTournaments]]
+- [[Simuls]]
+- [[Broadcasts]]
 
 ## API - Analysis & Learning
 
-- [[Puzzles|api/Puzzles]]
-- [[Studies|api/Studies]]
-- [[Analysis|api/Analysis]]
-- [[Opening Explorer|api/OpeningExplorer]]
-- [[Tablebase|api/Tablebase]]
+- [[Puzzles]]
+- [[Studies]]
+- [[Analysis]]
+- [[Opening Explorer|OpeningExplorer]]
+- [[Tablebase]]
 
 ## API - Other
 
-- [[OAuth|api/OAuth]]
-- [[FIDE|api/Fide]]
-- [[Bulk Pairings|api/BulkPairings]]
-- [[External Engine|api/ExternalEngine]]
+- [[OAuth]]
+- [[FIDE|Fide]]
+- [[Bulk Pairings|BulkPairings]]
+- [[External Engine|ExternalEngine]]
