@@ -393,9 +393,15 @@ var streamers = await client.Users.GetLiveStreamersAsync();
 Console.WriteLine($"{streamers.Count} live streamers:");
 foreach (var streamer in streamers)
 {
-    Console.WriteLine($"  {streamer.Name}: {streamer.Title}");
-    Console.WriteLine($"    Twitch: {streamer.Twitch}");
-    Console.WriteLine($"    YouTube: {streamer.YouTube}");
+    Console.WriteLine($"  {streamer.Name} ({streamer.Title})");
+    Console.WriteLine($"    Service: {streamer.Stream?.Service}");
+    Console.WriteLine($"    Status: {streamer.Stream?.Status}");
+
+    if (streamer.StreamerDetails != null)
+    {
+        Console.WriteLine($"    Twitch: {streamer.StreamerDetails.Twitch}");
+        Console.WriteLine($"    YouTube: {streamer.StreamerDetails.YouTube}");
+    }
 }
 ```
 
