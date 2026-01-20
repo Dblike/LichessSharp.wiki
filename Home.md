@@ -15,26 +15,9 @@ A fully-featured .NET client library for the [Lichess API](https://lichess.org/a
 - **DI-friendly** - Works seamlessly with `HttpClientFactory` and dependency injection
 - **Modern .NET** - Targets .NET 10.0, uses `System.Text.Json` with AOT preparation
 
-## Quick Start
+## Getting Started
 
-```bash
-dotnet add package LichessSharp
-```
-
-```csharp
-using LichessSharp;
-
-// Create a client (unauthenticated for public API)
-using var client = new LichessClient();
-
-// Or with an access token for authenticated endpoints
-using var authenticatedClient = new LichessClient("your-access-token");
-
-// Access different API areas
-var user = await client.Users.GetAsync("DrNykterstein");
-var game = await client.Games.GetAsync("q7ZvsdUF");
-var puzzle = await client.Puzzles.GetDailyAsync();
-```
+See the [[Getting Started]] guide for installation, configuration, and basic usage.
 
 ## Documentation
 
