@@ -411,16 +411,28 @@ Download all games of a broadcast round in PGN format.
 ```csharp
 Task<string> ExportRoundPgnAsync(
     string broadcastRoundId,
+    bool? clocks = null,
+    bool? comments = null,
     CancellationToken cancellationToken = default)
 ```
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| broadcastRoundId | string | The broadcast round ID |
+| clocks | bool? | Include clock comments in PGN moves (default: true) |
+| comments | bool? | Include analysis comments in PGN moves (default: true) |
 
 **Example:**
 
 ```csharp
 using var client = new LichessClient();
 
+// Export with all annotations
 var pgn = await client.Broadcasts.ExportRoundPgnAsync("roundId");
 await File.WriteAllTextAsync("round1.pgn", pgn);
+
+// Export without clocks or comments (moves only)
+var cleanPgn = await client.Broadcasts.ExportRoundPgnAsync("roundId", clocks: false, comments: false);
 ```
 
 ---
@@ -432,8 +444,16 @@ Download all games of all rounds of a broadcast tournament in PGN format.
 ```csharp
 Task<string> ExportAllRoundsPgnAsync(
     string broadcastTournamentId,
+    bool? clocks = null,
+    bool? comments = null,
     CancellationToken cancellationToken = default)
 ```
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| broadcastTournamentId | string | The broadcast tournament ID |
+| clocks | bool? | Include clock comments in PGN moves (default: true) |
+| comments | bool? | Include analysis comments in PGN moves (default: true) |
 
 ---
 
@@ -444,8 +464,16 @@ Stream an ongoing broadcast round as PGN. Returns a new PGN every time a game is
 ```csharp
 IAsyncEnumerable<string> StreamRoundPgnAsync(
     string broadcastRoundId,
+    bool? clocks = null,
+    bool? comments = null,
     CancellationToken cancellationToken = default)
 ```
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| broadcastRoundId | string | The broadcast round ID |
+| clocks | bool? | Include clock comments in PGN moves (default: true) |
+| comments | bool? | Include analysis comments in PGN moves (default: true) |
 
 **Example:**
 
@@ -453,7 +481,7 @@ IAsyncEnumerable<string> StreamRoundPgnAsync(
 using var client = new LichessClient();
 using var cts = new CancellationTokenSource();
 
-await foreach (var pgn in client.Broadcasts.StreamRoundPgnAsync("roundId", cts.Token))
+await foreach (var pgn in client.Broadcasts.StreamRoundPgnAsync("roundId", cancellationToken: cts.Token))
 {
     Console.WriteLine("Games updated:");
     Console.WriteLine(pgn.Substring(0, Math.Min(200, pgn.Length)) + "...");
@@ -526,6 +554,58 @@ foreach (var game in player.Games ?? [])
     Console.WriteLine($"  vs {game.Opponent?.Title} {game.Opponent?.Name} ({game.Color}): {game.Points}");
 }
 ```
+
+---
+
+## Team Standings
+
+### GetTeamStandingsAsync
+
+Get the team leaderboard of a broadcast tournament, if available.
+
+```csharp
+Task<IReadOnlyList<BroadcastTeamLeaderboardEntry>> GetTeamStandingsAsync(
+    string broadcastTournamentId,
+    CancellationToken cancellationToken = default)
+```
+
+**Example:**
+
+```csharp
+using var client = new LichessClient();
+
+var teams = await client.Broadcasts.GetTeamStandingsAsync("tournamentId");
+
+Console.WriteLine("Team Standings:");
+foreach (var team in teams)
+{
+    Console.WriteLine($"  {team.Name}: MP={team.Mp}, GP={team.Gp}");
+    Console.WriteLine($"    Matches: {team.Matches.Count}, Players: {team.Players.Count}");
+}
+```
+
+**Response Types:**
+
+#### BroadcastTeamLeaderboardEntry
+
+| Property | Type | Description |
+|----------|------|-------------|
+| Name | string | Team name |
+| Mp | double | Total match points scored |
+| Gp | double | Total game points scored |
+| AverageRating | int? | Average rating of the team's players |
+| Matches | IReadOnlyList\<BroadcastTeamMatchEntry\> | List of matches played |
+| Players | IReadOnlyList\<BroadcastPlayerEntry\> | Players who played for this team |
+
+#### BroadcastTeamMatchEntry
+
+| Property | Type | Description |
+|----------|------|-------------|
+| RoundId | string | Round ID of the match |
+| Opponent | string | Name of the opposing team |
+| Mp | double? | Match points scored |
+| Gp | double? | Game points scored |
+| Points | string? | Match result ("1", "1/2", or "0") |
 
 ---
 

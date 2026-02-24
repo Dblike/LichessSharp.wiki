@@ -99,7 +99,8 @@ foreach (var team in results.CurrentPageResults ?? [])
 
 ### GetUserTeamsAsync
 
-Get teams a user is a member of.
+Get teams a user is a member of. **Requires OAuth.**
+Teams that hide their player list are only included if you also belong to the team.
 
 ```csharp
 Task<IReadOnlyList<Team>> GetUserTeamsAsync(
@@ -110,7 +111,10 @@ Task<IReadOnlyList<Team>> GetUserTeamsAsync(
 **Example:**
 
 ```csharp
-using var client = new LichessClient();
+using var client = new LichessClient(new HttpClient(), new LichessClientOptions
+{
+    AccessToken = "your-oauth-token"
+});
 
 var teams = await client.Teams.GetUserTeamsAsync("DrNykterstein");
 

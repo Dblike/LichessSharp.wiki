@@ -133,7 +133,7 @@ await foreach (var activity in client.Puzzles.StreamActivityAsync(50)) { }
 var team = await client.Teams.GetAsync("teamId");
 var popular = await client.Teams.GetPopularAsync(page: 1);
 var search = await client.Teams.SearchAsync("chess club");
-var userTeams = await client.Teams.GetUserTeamsAsync("username");
+var userTeams = await client.Teams.GetUserTeamsAsync("username"); // Requires OAuth
 await foreach (var member in client.Teams.StreamMembersAsync("teamId")) { }
 await client.Teams.JoinAsync("teamId", message: "Please let me join");
 await client.Teams.LeaveAsync("teamId");

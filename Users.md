@@ -439,8 +439,34 @@ Console.WriteLine($"Note: {note ?? "No note found"}");
 
 ---
 
+## Options
+
+### GetUserOptions
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| Trophies | bool? | false | Include user trophies |
+| Profile | bool? | true | Include user profile data |
+| Rank | bool? | false | Include global Lichess ranking for each perf |
+| FideId | bool? | false | Include public FIDE ID if any |
+
+**Example:**
+
+```csharp
+using var client = new LichessClient();
+
+var user = await client.Users.GetAsync("DrNykterstein", new GetUserOptions
+{
+    Trophies = true,
+    FideId = true
+});
+```
+
+---
+
 ## See Also
 
 - [Account API](Account.md) - Get your own profile
 - [Relations API](Relations.md) - Follow/block users
 - [Games API](Games.md) - Get user's games
+- [FIDE API](Fide.md) - FIDE player data

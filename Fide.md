@@ -79,6 +79,34 @@ foreach (var player in players)
 
 ---
 
+### GetPlayerRatingsAsync
+
+Get the historical FIDE ratings for a player across all time controls.
+
+```csharp
+Task<FidePlayerRatings> GetPlayerRatingsAsync(
+    int playerId,
+    CancellationToken cancellationToken = default)
+```
+
+**Example:**
+
+```csharp
+using var client = new LichessClient();
+
+// Magnus Carlsen's FIDE ID
+var ratings = await client.Fide.GetPlayerRatingsAsync(1503014);
+
+Console.WriteLine($"Standard history: {ratings.Standard.Count} data points");
+Console.WriteLine($"Rapid history: {ratings.Rapid.Count} data points");
+Console.WriteLine($"Blitz history: {ratings.Blitz.Count} data points");
+```
+
+> **Note:** Each data point is an encoded number containing the year, month, and ELO rating.
+> For example, `2015081568` means August 2015, rating 1568.
+
+---
+
 ### Finding World Champions
 
 ```csharp
@@ -148,6 +176,14 @@ await CompareRatings(1503014, 2020009);
 | Standard | int? | Standard (classical) FIDE rating |
 | Rapid | int? | Rapid FIDE rating |
 | Blitz | int? | Blitz FIDE rating |
+
+### FidePlayerRatings
+
+| Property | Type | Description |
+|----------|------|-------------|
+| Standard | IReadOnlyList\<long\> | Historical standard (classical) ratings (encoded) |
+| Rapid | IReadOnlyList\<long\> | Historical rapid ratings (encoded) |
+| Blitz | IReadOnlyList\<long\> | Historical blitz ratings (encoded) |
 
 ---
 
