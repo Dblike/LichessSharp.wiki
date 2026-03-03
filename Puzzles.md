@@ -176,19 +176,34 @@ Stream puzzle activity for the authenticated user.
 IAsyncEnumerable<PuzzleActivity> StreamActivityAsync(
     int? max = null,
     DateTimeOffset? before = null,
+    DateTimeOffset? since = null,
     CancellationToken cancellationToken = default)
 ```
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| max | int? | How many entries to download (leave null for all) |
+| before | DateTimeOffset? | Only entries before this timestamp. Use with `max` for pagination. |
+| since | DateTimeOffset? | Only entries since this timestamp. Defaults to account creation date. |
 
 **Example:**
 
 ```csharp
 using var client = new LichessClient(token);
 
+// Get last 50 puzzle attempts
 await foreach (var activity in client.Puzzles.StreamActivityAsync(max: 50))
 {
     var result = activity.Win ? "Solved" : "Failed";
     var date = DateTimeOffset.FromUnixTimeMilliseconds(activity.Date);
     Console.WriteLine($"{date:g}: {activity.Puzzle?.Id} ({activity.Puzzle?.Rating}) - {result}");
+}
+
+// Get activity from the last 30 days
+var since = DateTimeOffset.UtcNow.AddDays(-30);
+await foreach (var activity in client.Puzzles.StreamActivityAsync(since: since))
+{
+    Console.WriteLine($"Puzzle {activity.Puzzle?.Id}: {(activity.Win ? "Solved" : "Failed")}");
 }
 ```
 
