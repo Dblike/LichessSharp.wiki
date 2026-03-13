@@ -4,6 +4,7 @@ Lookup positions from the Lichess opening explorer databases.
 
 **Namespace:** `LichessSharp.Api.Contracts`
 **Access:** `client.OpeningExplorer`
+**Requires:** Authentication (access token)
 
 ---
 
@@ -35,7 +36,7 @@ Task<ExplorerResult> GetMastersAsync(
 **Example:**
 
 ```csharp
-using var client = new LichessClient();
+using var client = new LichessClient(token);
 
 // Starting position
 var fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -83,7 +84,7 @@ Task<ExplorerResult> GetLichessAsync(
 **Example:**
 
 ```csharp
-using var client = new LichessClient();
+using var client = new LichessClient(token);
 
 var fen = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1";
 
@@ -123,7 +124,7 @@ Task<ExplorerResult> GetPlayerAsync(
 **Example:**
 
 ```csharp
-using var client = new LichessClient();
+using var client = new LichessClient(token);
 
 var fen = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1";
 
@@ -168,7 +169,7 @@ Task<string> GetMasterGamePgnAsync(
 **Example:**
 
 ```csharp
-using var client = new LichessClient();
+using var client = new LichessClient(token);
 
 // Get a famous game from the masters database
 var pgn = await client.OpeningExplorer.GetMasterGamePgnAsync("aAbqW4EY");

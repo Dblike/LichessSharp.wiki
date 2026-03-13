@@ -626,7 +626,7 @@ foreach (var team in teams)
 | Location | string? | Tournament location |
 | Format | string? | Tournament format description |
 | TimeControl | string? | Time control description |
-| FideTimeControl | string? | FIDE category: "standard", "rapid", "blitz" |
+| FideTimeControl | string | FIDE category: "standard", "rapid", "blitz" (required) |
 | TimeZone | string? | Timezone identifier |
 
 ### BroadcastRoundOptions
