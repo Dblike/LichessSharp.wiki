@@ -93,6 +93,38 @@ Console.WriteLine($"Exported {pgn.Length} characters of PGN");
 
 ---
 
+## Creating Studies
+
+### CreateStudyAsync
+
+Create a new study with an empty chapter. You can make up to 30 new studies per day.
+
+**Required Scope:** `study:write`
+
+```csharp
+Task<StudyCreateResult> CreateStudyAsync(
+    CreateStudyOptions options,
+    CancellationToken cancellationToken = default)
+```
+
+**Example:**
+
+```csharp
+using var client = new LichessClient(token);
+
+var result = await client.Studies.CreateStudyAsync(new CreateStudyOptions
+{
+    Name = "My Opening Repertoire",
+    Visibility = "private",
+    Computer = "owner",
+    Explorer = "everyone"
+});
+
+Console.WriteLine($"Created study: {result.Id}");
+```
+
+---
+
 ## Listing Studies
 
 ### StreamUserStudiesAsync
@@ -256,6 +288,21 @@ Console.WriteLine("Chapter deleted");
 | Source | bool? | Add source URL as comment |
 | Orientation | bool? | Add Lichess orientation tag |
 
+### CreateStudyOptions
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| Name | string | *(required)* | Study name (2-100 characters) |
+| Visibility | string | "unlisted" | "public", "unlisted", or "private" |
+| Computer | string | "everyone" | Who can use computer analysis |
+| Explorer | string | "everyone" | Who can use the opening explorer |
+| Cloneable | string | "everyone" | Who can clone the study |
+| Shareable | string | "everyone" | Who can share the study |
+| Chat | string | "everyone" | Who can use the chat |
+| Sticky | bool? | null | Keep everyone on the same chapter/position |
+
+Permission values: `"nobody"`, `"owner"`, `"contributor"`, `"member"`, `"everyone"`
+
 ### StudyImportOptions
 
 | Property | Type | Description |
@@ -282,6 +329,12 @@ Console.WriteLine("Chapter deleted");
 | Property | Type | Description |
 |----------|------|-------------|
 | Chapters | IReadOnlyList\<StudyChapter\> | Created chapters |
+
+### StudyCreateResult
+
+| Property | Type | Description |
+|----------|------|-------------|
+| Id | string | The created study ID |
 
 ### StudyChapter
 
