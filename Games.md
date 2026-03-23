@@ -465,8 +465,38 @@ await File.WriteAllTextAsync("my-imported-games.pgn", allImportedPgn);
 
 ---
 
+## Game Chat
+
+### GetSpectatorChatAsync
+
+Fetch the messages posted in the public spectator chat of a game. No authentication required.
+
+```csharp
+Task<IReadOnlyList<ChatMessage>> GetSpectatorChatAsync(
+    string gameId,
+    CancellationToken cancellationToken = default)
+```
+
+**Example:**
+
+```csharp
+using var client = new LichessClient();
+
+var messages = await client.Games.GetSpectatorChatAsync("AbCdEfGh");
+
+foreach (var msg in messages)
+{
+    Console.WriteLine($"{msg.User}: {msg.Text}");
+}
+```
+
+> **Note:** This returns the *public spectator* chat. For the private player chat (between the 2 players), use [`Board.GetChatAsync`](Board.md#getchatAsync) or [`Bot.GetChatAsync`](Bot.md#getchatAsync) instead.
+
+---
+
 ## See Also
 
 - [Users API](Users.md) - Get user information
 - [TV API](Tv.md) - Watch featured games
+- [Board API](Board.md) - Board play (includes player chat)
 - [Streaming Guide](../guides/Streaming-Events.md) - Patterns for handling streams

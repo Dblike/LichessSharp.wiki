@@ -315,7 +315,7 @@ await client.Bot.WriteChatAsync(gameId, ChatRoom.Spectator, "I'm thinking about 
 
 ### GetChatAsync
 
-Get all chat messages from a game.
+Get the messages posted in the private player chat of a game (between the 2 players). For the public spectator chat, use [`Games.GetSpectatorChatAsync`](Games.md#getspectatorchatAsync).
 
 ```csharp
 Task<IReadOnlyList<ChatMessage>> GetChatAsync(

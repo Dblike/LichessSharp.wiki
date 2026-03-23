@@ -58,6 +58,7 @@ var streamers = await client.Users.GetLiveStreamersAsync();
 var game = await client.Games.ExportAsync("gameId");
 var pgn = await client.Games.GetPgnAsync("gameId");
 var ongoing = await client.Games.GetOngoingGamesAsync();
+var chat = await client.Games.GetSpectatorChatAsync("gameId");
 
 // Streaming
 await foreach (var g in client.Games.StreamUserGamesAsync("username")) { }
