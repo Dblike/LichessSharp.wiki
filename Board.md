@@ -578,7 +578,7 @@ Game information in account events.
 | FullId | string? | Full game ID (includes player color suffix) |
 | GameId | string? | Game ID |
 | Fen | string? | Current FEN position |
-| Color | string? | Your color in the game |
+| Color | Color? | Your color in the game |
 | LastMove | string? | Last move in UCI format |
 | IsMyTurn | bool | Whether it's your turn |
 | SecondsLeft | int? | Seconds left on your clock |

@@ -120,7 +120,7 @@ foreach (var simul in simuls.Pending)
 |----------|------|-------------|
 | Id | string | User ID |
 | Name | string | Username |
-| Title | string? | Chess title (GM, IM, etc.) |
+| Title | Title? | Chess title (GM, IM, etc.) |
 | Rating | int? | Rating in the simul variant |
 | Provisional | bool? | Whether rating is provisional |
 | GameId | string? | Current game ID if playing |

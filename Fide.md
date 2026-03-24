@@ -66,7 +66,7 @@ Console.WriteLine($"Found {players.Count} players:\n");
 
 foreach (var player in players)
 {
-    var title = string.IsNullOrEmpty(player.Title) ? "" : $"{player.Title} ";
+    var title = player.Title.HasValue ? $"{player.Title} " : "";
     var rating = player.Standard?.ToString() ?? "unrated";
 
     Console.WriteLine($"{title}{player.Name}");
@@ -169,7 +169,7 @@ await CompareRatings(1503014, 2020009);
 |----------|------|-------------|
 | Id | int | FIDE player ID |
 | Name | string | Player's full name |
-| Title | string? | Chess title (GM, IM, FM, WGM, WIM, etc.) |
+| Title | Title? | Chess title (GM, IM, FM, WGM, WIM, etc.) |
 | Federation | string? | 3-letter country code (USA, NOR, CHN, etc.) |
 | Year | int? | Year of birth |
 | Inactive | bool? | Whether the player is inactive |
