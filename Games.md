@@ -409,6 +409,34 @@ await foreach (var game in client.Games.StreamBookmarkedGamesAsync())
 
 ---
 
+### BookmarkAsync
+
+Add or remove a bookmark on a game. By default the bookmark is toggled; pass `bookmarked` to set it explicitly (idempotent).
+
+**Required Scope:** `preference:write`
+
+```csharp
+Task<bool> BookmarkAsync(
+    string gameId,
+    bool? bookmarked = null,
+    CancellationToken cancellationToken = default)
+```
+
+**Example:**
+
+```csharp
+using var client = new LichessClient(token);
+
+// Toggle
+await client.Games.BookmarkAsync("5IrD6Gzz");
+
+// Explicitly add / remove
+await client.Games.BookmarkAsync("5IrD6Gzz", bookmarked: true);
+await client.Games.BookmarkAsync("5IrD6Gzz", bookmarked: false);
+```
+
+---
+
 ## Import/Export
 
 ### ImportAsync

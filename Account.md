@@ -89,7 +89,7 @@ using var client = new LichessClient(token);
 
 var prefs = await client.Account.GetPreferencesAsync();
 
-Console.WriteLine($"Dark mode: {prefs.Dark}");
+Console.WriteLine($"Theme: {prefs.Theme}");
 Console.WriteLine($"Sound: {prefs.Sound}");
 Console.WriteLine($"Animation: {prefs.Animation}");
 Console.WriteLine($"Premove: {prefs.Premove}");
@@ -135,42 +135,16 @@ Console.WriteLine("Kid mode disabled");
 
 ---
 
-### GetTimelineAsync
+### GetTimelineAsync (deprecated)
 
-Get the activity timeline of the authenticated user.
-
-**Required Scope:** OAuth authentication required
+**Deprecated in LichessSharp 2.0.0.** Lichess removed `GET /api/timeline` from its API in v2.0.174: the endpoint was unused and no OAuth scope grants access to it, so any call with an access token fails with `401 Unauthorized`. The method is marked `[Obsolete]` and will be removed in a future release.
 
 ```csharp
+[Obsolete]
 Task<Timeline> GetTimelineAsync(
     int? nb = null,
     DateTimeOffset? since = null,
     CancellationToken cancellationToken = default)
-```
-
-**Parameters:**
-
-| Name | Type | Description |
-|------|------|-------------|
-| nb | int? | Maximum entries to return (default 15, max 30) |
-| since | DateTimeOffset? | Only return entries after this timestamp |
-
-**Example:**
-
-```csharp
-using var client = new LichessClient(token);
-
-// Get recent timeline
-var timeline = await client.Account.GetTimelineAsync(nb: 20);
-
-foreach (var entry in timeline.Entries)
-{
-    Console.WriteLine($"[{entry.Date}] {entry.Type}: {entry.Data}");
-}
-
-// Get entries since yesterday
-var yesterday = DateTimeOffset.UtcNow.AddDays(-1);
-var recentTimeline = await client.Account.GetTimelineAsync(since: yesterday);
 ```
 
 ---

@@ -338,9 +338,9 @@ Console.WriteLine("Member kicked");
 
 ### MessageAllMembersAsync
 
-Send a private message to all team members.
+Send a team update to all team members. Since Lichess API v2.0.174 these are the "team updates" that members read with [`GetUpdatesAsync`](#getupdatesasync) / [`GetTeamUpdatesAsync`](#getteamupdatesasync).
 
-**Required Scope:** `team:lead` (with "Messages" permission)
+**Required Scope:** `team:lead` (with "Updates" permission)
 
 ```csharp
 Task<bool> MessageAllMembersAsync(
@@ -357,6 +357,71 @@ using var client = new LichessClient(token);
 await client.Teams.MessageAllMembersAsync("my-team",
     "Reminder: Team tournament starts at 8 PM UTC tonight!");
 Console.WriteLine("Message sent to all members");
+```
+
+---
+
+## Team Updates
+
+### GetUpdatesAsync
+
+Get the most recent updates posted by the leaders of the teams you have joined (paginated), plus a per-team unread summary.
+
+**Required Scope:** `team:read`
+
+```csharp
+Task<TeamUpdates> GetUpdatesAsync(
+    int page = 1,
+    CancellationToken cancellationToken = default)
+```
+
+**Example:**
+
+```csharp
+using var client = new LichessClient(token);
+
+var updates = await client.Teams.GetUpdatesAsync();
+
+Console.WriteLine($"Page {updates.Updates.CurrentPage} of {updates.Updates.NbPages}");
+foreach (var update in updates.Updates.CurrentPageResults)
+{
+    var msg = update.Message;
+    Console.WriteLine($"[{msg.Date:g}] {msg.Team?.Name}: {msg.Sender.Name} wrote: {msg.Text}{(update.Seen ? "" : " (new)")}");
+}
+
+foreach (var entry in updates.ByTeam)
+{
+    Console.WriteLine($"{entry.Team.Name}: {entry.Unread} unread, last {entry.Last:g}");
+}
+```
+
+---
+
+### GetTeamUpdatesAsync
+
+Get the most recent updates posted by the leaders of one team you have joined (paginated).
+
+**Required Scope:** `team:read`
+
+```csharp
+Task<TeamUpdatesOfTeam> GetTeamUpdatesAsync(
+    string teamId,
+    int page = 1,
+    CancellationToken cancellationToken = default)
+```
+
+**Example:**
+
+```csharp
+using var client = new LichessClient(token);
+
+var teamUpdates = await client.Teams.GetTeamUpdatesAsync("open-chess-club");
+
+Console.WriteLine($"{teamUpdates.Team.Name} (subscribed: {teamUpdates.Subscribed})");
+foreach (var update in teamUpdates.Updates.CurrentPageResults)
+{
+    Console.WriteLine($"{update.Message.Sender.Name}: {update.Message.Text}");
+}
 ```
 
 ---

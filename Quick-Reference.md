@@ -59,6 +59,8 @@ var game = await client.Games.ExportAsync("gameId");
 var pgn = await client.Games.GetPgnAsync("gameId");
 var ongoing = await client.Games.GetOngoingGamesAsync();
 var chat = await client.Games.GetSpectatorChatAsync("gameId");
+await client.Games.BookmarkAsync("gameId");                    // toggle (preference:write)
+await client.Games.BookmarkAsync("gameId", bookmarked: true);  // set explicitly
 
 // Streaming
 await foreach (var g in client.Games.StreamUserGamesAsync("username")) { }
@@ -138,6 +140,8 @@ var userTeams = await client.Teams.GetUserTeamsAsync("username"); // Requires OA
 await foreach (var member in client.Teams.StreamMembersAsync("teamId")) { }
 await client.Teams.JoinAsync("teamId", message: "Please let me join");
 await client.Teams.LeaveAsync("teamId");
+var updates = await client.Teams.GetUpdatesAsync();                 // team:read
+var teamUpdates = await client.Teams.GetTeamUpdatesAsync("teamId"); // team:read
 ```
 
 ### Relations (`client.Relations`)
@@ -211,6 +215,8 @@ await client.Studies.ImportPgnAsync("studyId", pgn, new StudyImportOptions { Nam
 await foreach (var b in client.Broadcasts.StreamOfficialBroadcastsAsync(nb: 10)) { }
 var tournament = await client.Broadcasts.GetTournamentAsync("tournamentId");
 var pgn = await client.Broadcasts.ExportRoundPgnAsync("roundId");
+await foreach (var p in client.Broadcasts.StreamRoundPgnAsync("roundId")) { }
+await foreach (var p in client.Broadcasts.StreamTourPgnAsync("tournamentId")) { }
 ```
 
 ### Messaging (`client.Messaging`)

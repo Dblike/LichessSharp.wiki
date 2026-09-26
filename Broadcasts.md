@@ -490,6 +490,62 @@ await foreach (var pgn in client.Broadcasts.StreamRoundPgnAsync("roundId", cance
 
 ---
 
+### StreamTourPgnAsync
+
+Stream all ongoing (and recently finished) rounds of a broadcast tournament as PGN. Returns a new PGN every time a game is updated or added. This is the best way to follow a whole tournament; use `StreamRoundPgnAsync` for a single round.
+
+```csharp
+IAsyncEnumerable<string> StreamTourPgnAsync(
+    string broadcastTourId,
+    bool? clocks = null,
+    bool? comments = null,
+    CancellationToken cancellationToken = default)
+```
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| broadcastTourId | string | The broadcast tournament ID (8 characters, last segment of the tournament URL) |
+| clocks | bool? | Include clock comments in PGN moves (default: true) |
+| comments | bool? | Include analysis comments in PGN moves (default: true) |
+
+**Example:**
+
+```csharp
+using var client = new LichessClient();
+
+await foreach (var pgn in client.Broadcasts.StreamTourPgnAsync("n1pPI5Q0"))
+{
+    Console.WriteLine(pgn.Substring(0, Math.Min(200, pgn.Length)) + "...");
+}
+```
+
+---
+
+### StreamGroupPgnAsync
+
+Stream all ongoing rounds of a broadcast group as PGN.
+
+```csharp
+IAsyncEnumerable<string> StreamGroupPgnAsync(
+    string broadcastGroupId,
+    bool? clocks = null,
+    bool? comments = null,
+    CancellationToken cancellationToken = default)
+```
+
+**Example:**
+
+```csharp
+using var client = new LichessClient();
+
+await foreach (var pgn in client.Broadcasts.StreamGroupPgnAsync("groupId"))
+{
+    Console.WriteLine(pgn.Substring(0, Math.Min(200, pgn.Length)) + "...");
+}
+```
+
+---
+
 ## Players
 
 ### GetPlayersAsync
